@@ -193,7 +193,7 @@ h1 em{font-style:normal;color:var(--gold);font-weight:inherit}
 .faction-big-cta{white-space:nowrap;display:inline-flex;align-items:center;gap:12px;flex-shrink:0;padding:20px 52px!important;font-size:16px!important;font-weight:600!important;background:var(--gold)!important;color:var(--navy)!important;border:none!important}
 
 /* Stats counter */
-.hero-static-stats{position:absolute;bottom:0;left:50%;transform:translateX(-50%);right:auto;z-index:10;width:100%;max-width:900px;display:grid;grid-template-columns:repeat(4,1fr);padding:0 6% 36px;pointer-events:none}
+.hero-static-stats{position:absolute;bottom:0;left:50%;transform:translateX(-50%);right:auto;z-index:10;width:100%;max-width:900px;display:grid;grid-template-columns:repeat(3,1fr);padding:0 6% 36px;pointer-events:none}
 .hero-stat{padding:0 24px;border-right:1px solid rgba(255,255,255,0.15);display:flex;flex-direction:column;align-items:flex-start}
 .hero-stat:first-child{padding-left:0}
 .hero-stat:last-child{border-right:none;padding-right:0}
@@ -1060,3 +1060,8 @@ footer{background:#060D18;padding:64px 6% 32px;color:rgba(255,255,255,0.35)}
 .form-group label{color:rgba(255,255,255,0.64)}
 .form-note{color:rgba(255,255,255,0.56)}
 .form-note a{color:var(--gold);text-decoration:underline;text-underline-offset:2px}
+
+/* Согласие на обработку персональных данных в формах заявки */
+.consent-check{display:flex;gap:10px;align-items:flex-start;margin:4px 0 14px;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,0.72);cursor:pointer;text-align:left}
+.consent-check input{width:18px;height:18px;flex:none;margin-top:1px;accent-color:var(--gold)}
+.consent-check a{color:inherit;text-decoration:underline}

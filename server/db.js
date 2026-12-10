@@ -65,6 +65,8 @@ const SCHEMA_SQL = `
   ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS referrer     VARCHAR(500);
   ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS landing_path VARCHAR(255);
   ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS page         VARCHAR(255);
+  -- When the visitor ticked the personal data consent box.
+  ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS consent_at   TIMESTAMPTZ;
   -- The admin list is always "newest first" (created_at DESC, id DESC as the
   -- tie-break), optionally for one status. Each index matches one of the two
   -- shapes exactly, so the page is read off the index in order — no sort, and

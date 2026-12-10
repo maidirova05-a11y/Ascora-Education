@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useLang } from '../context/LangContext';
 import { campsData } from '../data/camps';
-import { formatCampPrice } from '../utils/price';
+import { formatCampPrice, matchesBudget } from '../utils/price';
 
 const COUNTRIES = [
   ['all',        { ru: 'Все страны',      kz: 'Барлық елдер',   en: 'All countries' }],
@@ -58,10 +58,7 @@ export default function FilterBar({ onFilter }) {
     setOpen(null);
     const filtered = campsData.filter((c) => {
       if (country !== 'all' && c.country !== country) return false;
-      if (budget !== 'all' && c.currency !== 'kzt') {
-        const [min, max] = budget === '4000+' ? [4000, 99999] : budget.split('-').map(Number);
-        if (c.price < min || c.price > max) return false;
-      }
+      if (!matchesBudget(c, budget)) return false;
       return true;
     });
     setResults(filtered);
@@ -169,7 +166,7 @@ export default function FilterBar({ onFilter }) {
                     <div className="fb-card-country">{camp.countryLabel?.[lang] ?? camp.country}</div>
                     <div className="fb-card-org">{camp.org}</div>
                     <div className="fb-card-price">
-                      от {formatCampPrice(camp)}
+                      {L({ ru: 'от', kz: 'бастап', en: 'from' })} {formatCampPrice(camp)}
                     </div>
                     <div className="fb-card-age">{camp.ageMin}–{camp.ageMax} {L({ ru: 'лет', kz: 'жас', en: 'y.o.' })}</div>
                   </div>

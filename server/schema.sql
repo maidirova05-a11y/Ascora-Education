@@ -26,6 +26,7 @@ CREATE TABLE IF NOT EXISTS inquiries (
   referrer      VARCHAR(500),          -- document.referrer of the landing page
   landing_path  VARCHAR(255),          -- first path of the session
   page          VARCHAR(255),          -- path the form was submitted from
+  consent_at    TIMESTAMPTZ,             -- personal data consent given
   created_at    TIMESTAMPTZ  DEFAULT NOW()
 );
 
@@ -39,6 +40,8 @@ ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS utm_term     VARCHAR(120);
 ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS referrer     VARCHAR(500);
 ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS landing_path VARCHAR(255);
 ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS page         VARCHAR(255);
+-- When the visitor ticked the personal data consent box; NULL for rows saved before the checkbox.
+ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS consent_at   TIMESTAMPTZ;
 
 -- The admin list is "newest first" (created_at DESC, id DESC), optionally
 -- filtered by status: one index per shape, so pages come off the index in

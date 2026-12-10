@@ -2,9 +2,10 @@ import { useState, useEffect } from 'react';
 import { useLang } from '../context/LangContext';
 import { attributionFields } from '../utils/attribution';
 import { postInquiry } from '../utils/api';
+import ConsentCheckbox from './ConsentCheckbox';
 import { formatCampPrice } from '../utils/price';
 
-const EMPTY_FORM = { name: '', phone: '', email: '', message: '', website: '' };
+const EMPTY_FORM = { name: '', phone: '', email: '', message: '', website: '', consent: false };
 
 export default function EnrollModal({ camp, onClose }) {
   const { lang, t } = useLang();
@@ -49,7 +50,7 @@ export default function EnrollModal({ camp, onClose }) {
         {camp && (
           <div className="modal-camp-info">
             <strong>{camp.countryLabel[lang]}</strong> — {camp.org}
-            <span className="modal-camp-price"> · от {formatCampPrice(camp)}</span>
+            <span className="modal-camp-price"> · {t('price.from')} {formatCampPrice(camp)}</span>
           </div>
         )}
 
@@ -85,6 +86,7 @@ export default function EnrollModal({ camp, onClose }) {
               <textarea name="message" value={form.message} onChange={change} rows={3}
                 placeholder="..." />
             </div>
+            <ConsentCheckbox checked={form.consent} onChange={(consent) => setForm({ ...form, consent })} />
             {status === 'error' && <p className="form-error">{t(errKey)}</p>}
             <button type="submit" className="btn-primary btn-full" disabled={status === 'loading'}>
               {status === 'loading' ? '...' : t('enroll.submit')}

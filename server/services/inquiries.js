@@ -14,6 +14,8 @@ function parseInquiry(body) {
   const phone = clean(body.phone, 50);
   const email = clean(body.email, 200);
   if (!name || !phone) throw badRequest('name and phone are required', 'VALIDATION');
+  // Согласие на обработку персональных данных — без отметки заявку не принимаем.
+  if (body.consent !== true) throw badRequest('consent is required', 'VALIDATION');
   // 7-15 digits once formatting is stripped (E.164 upper bound).
   if (!/^\d{7,15}$/.test(phone.replace(/[\s()+\-.]/g, ''))) throw badRequest('invalid phone', 'VALIDATION');
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw badRequest('invalid email', 'VALIDATION');
@@ -44,8 +46,8 @@ async function createInquiry(input) {
   const { rows } = await db.query(
     `INSERT INTO inquiries
        (name, phone, email, camp_name, camp_price, camp_currency, lang, message,
-        utm_source, utm_medium, utm_campaign, utm_content, utm_term, referrer, landing_path, page)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)
+        utm_source, utm_medium, utm_campaign, utm_content, utm_term, referrer, landing_path, page, consent_at)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,NOW())
      RETURNING id, created_at`,
     [
       input.name, input.phone, input.email, input.camp_name, input.camp_price, input.camp_currency,

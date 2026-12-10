@@ -78,7 +78,7 @@ async function call(srv, method, url, { body, token, ip = nextIp(), raw } = {}) 
   return { status: res.status, json, text, headers: res.headers };
 }
 
-const lead = (extra = {}) => ({ name: TAG, phone: '+7 701 123 45 67', ...extra });
+const lead = (extra = {}) => ({ name: TAG, phone: '+7 701 123 45 67', consent: true, ...extra });
 
 describe('config validation', { skip: SKIP }, () => {
   test('exits 1 with a clear message when DATABASE_URL and JWT_SECRET are missing', async () => {
@@ -195,6 +195,7 @@ describe('API against a real database', { skip: SKIP }, () => {
   test('public lead form: validation, honeypot, malformed and oversized JSON', async () => {
     assert.equal((await call(srv, 'POST', '/api/inquiries', { body: { name: TAG } })).json.code, 'VALIDATION');
     assert.equal((await call(srv, 'POST', '/api/inquiries', { body: lead({ phone: 'abc' }) })).status, 400);
+    assert.equal((await call(srv, 'POST', '/api/inquiries', { body: lead({ consent: false }) })).status, 400);
     assert.equal((await call(srv, 'POST', '/api/inquiries', { body: lead({ email: 'not-an-email' }) })).status, 400);
     const before = (await pg.query('SELECT count(*)::int AS n FROM inquiries')).rows[0].n;
     const bot = await call(srv, 'POST', '/api/inquiries', { body: lead({ website: 'spam.example' }) });

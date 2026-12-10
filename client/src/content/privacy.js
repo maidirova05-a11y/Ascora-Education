@@ -8,14 +8,14 @@
 export const PRIVACY = {
   ru: {
     title: 'Политика конфиденциальности',
-    updated: 'Последнее обновление: 12 октября 2026 г.',
+    updated: 'Последнее обновление: 10 декабря 2026 г.',
     sections: [
       {
         title: '1. Общие положения',
         blocks: [
           '1.1. Настоящая Политика описывает, какие персональные данные собирает сайт ascora.education, с какой целью они обрабатываются, где хранятся и как вы можете ими управлять.',
           '1.2. Оператор персональных данных — ТОО «AZ GROUP LLC» (бренд ASCORA Education), БИН 241140003039, Республика Казахстан, г. Астана, ул. Аскара Токпанова, д. 27.',
-          '1.3. Данные обрабатываются в соответствии с Законом Республики Казахстан «О персональных данных и их защите». Отправляя заявку на сайте, вы даёте согласие на обработку персональных данных на условиях этой Политики.',
+          '1.3. Данные обрабатываются в соответствии с Законом Республики Казахстан «О персональных данных и их защите» только с вашего согласия: оно даётся отдельной отметкой в форме. Полный текст согласия — https://www.azgroup.kz/consent. Мы храним, когда дано согласие.',
         ],
       },
       {
@@ -28,7 +28,8 @@ export const PRIVACY = {
             'адрес электронной почты — если вы его указали;',
             'выбранная программа или тема обращения, а при записи на конкретный лагерь — его название и стоимость;',
             'комментарий — если вы его написали;',
-            'язык сайта, на котором отправлена заявка.',
+            'язык сайта, на котором отправлена заявка;',
+            'откуда вы пришли на сайт: метки рекламной ссылки (utm), адрес страницы перехода, первая страница визита и страница с формой.',
           ],
           '2.2. Чтобы защитить формы от спама, сервер учитывает IP-адрес отправителя и ограничивает число заявок с одного адреса. В базе заявок IP-адрес не сохраняется.',
           '2.3. На сайте мы не запрашиваем паспортные данные, платёжные реквизиты и документы. Если они понадобятся для оформления поездки — например, для визы или бронирования, — мы запросим их отдельно.',
@@ -50,7 +51,7 @@ export const PRIVACY = {
       {
         title: '4. Где хранятся данные и кому они передаются',
         blocks: [
-          '4.1. Заявки сохраняются в базе данных на сервере сайта и передаются в сервисы, с которыми работают наши менеджеры:',
+          '4.1. Заявки сохраняются в системе AZ GROUP (azgroup.kz, серверы в Республике Казахстан), а их копии — в базе сайта ascora.education и в сервисах, с которыми работают наши менеджеры. Серверы базы сайта и этих сервисов могут находиться за пределами Республики Казахстан:',
           [
             'CRM-система Битрикс24 — для обработки заявок;',
             'Google Таблицы (Google LLC) — для учёта обращений.',
@@ -111,14 +112,14 @@ export const PRIVACY = {
   },
   kz: {
     title: 'Құпиялылық саясаты',
-    updated: 'Соңғы жаңарту: 2026 жылғы 12 қазан',
+    updated: 'Соңғы жаңарту: 2026 жылғы 10 желтоқсан',
     sections: [
       {
         title: '1. Жалпы ережелер',
         blocks: [
           '1.1. Осы Саясат ascora.education сайты қандай дербес деректерді жинайтынын, олар қандай мақсатта өңделетінін, қайда сақталатынын және оларды қалай басқаруға болатынын сипаттайды.',
           '1.2. Дербес деректердің операторы — «AZ GROUP LLC» ЖШС (ASCORA Education бренді), БСН 241140003039, Қазақстан Республикасы, Астана қ., Асқар Тоқпанов к-сі, 27 үй.',
-          '1.3. Деректер «Дербес деректер және оларды қорғау туралы» Қазақстан Республикасының Заңына сәйкес өңделеді. Сайтта өтінім жіберу арқылы сіз осы Саясаттың шарттарымен дербес деректеріңізді өңдеуге келісім бересіз.',
+          '1.3. Деректер «Дербес деректер және оларды қорғау туралы» Қазақстан Республикасының Заңына сәйкес тек сіздің келісіміңізбен өңделеді: ол формадағы жеке белгімен беріледі. Келісімнің толық мәтіні — https://www.azgroup.kz/kk/consent. Келісім қашан берілгенін сақтаймыз.',
         ],
       },
       {
@@ -131,7 +132,8 @@ export const PRIVACY = {
             'электрондық пошта мекенжайы — егер көрсетсеңіз;',
             'таңдалған бағдарлама немесе өтініш тақырыбы, ал нақты лагерьге жазылғанда — оның атауы мен құны;',
             'пікір — егер жазсаңыз;',
-            'өтінім жіберілген сайт тілі.',
+            'өтінім жіберілген сайт тілі;',
+            'сайтқа қайдан келгеніңіз: жарнамалық сілтеме белгілері (utm), өту бетінің мекенжайы, кірудің алғашқы беті және форма орналасқан бет.',
           ],
           '2.2. Формаларды спамнан қорғау үшін сервер жіберушінің IP мекенжайын ескеріп, бір мекенжайдан келетін өтінімдер санын шектейді. Өтінімдер базасында IP мекенжай сақталмайды.',
           '2.3. Сайтта төлқұжат деректерін, төлем деректемелерін және құжаттарды сұрамаймыз. Егер олар сапарды рәсімдеуге — мысалы, визаға немесе брондауға — қажет болса, оларды бөлек сұраймыз.',
@@ -153,7 +155,7 @@ export const PRIVACY = {
       {
         title: '4. Деректер қайда сақталады және кімге беріледі',
         blocks: [
-          '4.1. Өтінімдер сайт серверіндегі дерекқорда сақталады және менеджерлеріміз жұмыс істейтін сервистерге беріледі:',
+          '4.1. Өтінімдер AZ GROUP жүйесінде (azgroup.kz, серверлері Қазақстан Республикасында) сақталады, ал көшірмелері — ascora.education сайтының дерекқорында және менеджерлеріміз жұмыс істейтін сервистерде. Сайт дерекқорының және бұл сервистердің серверлері Қазақстан Республикасынан тыс жерде орналасуы мүмкін:',
           [
             'Битрикс24 CRM жүйесі — өтінімдерді өңдеу үшін;',
             'Google Кестелері (Google LLC) — өтініштерді есепке алу үшін.',
@@ -214,14 +216,14 @@ export const PRIVACY = {
   },
   en: {
     title: 'Privacy Policy',
-    updated: 'Last updated: 12 October 2026',
+    updated: 'Last updated: 10 December 2026',
     sections: [
       {
         title: '1. General provisions',
         blocks: [
           '1.1. This Policy describes what personal data the ascora.education website collects, why it is processed, where it is stored and how you can control it.',
           '1.2. The personal data operator is AZ GROUP LLC (brand: ASCORA Education), BIN 241140003039, 27 Askar Tokpanov St., Astana, Republic of Kazakhstan.',
-          '1.3. Data is processed in accordance with the Law of the Republic of Kazakhstan “On Personal Data and Their Protection”. By submitting a request on the website you consent to the processing of your personal data under this Policy.',
+          '1.3. Data is processed in accordance with the Law of the Republic of Kazakhstan “On Personal Data and Their Protection” only with your consent, given by a separate tick box in the form. The full text of the consent is at https://www.azgroup.kz/en/consent. We record when the consent was given.',
         ],
       },
       {
@@ -234,7 +236,8 @@ export const PRIVACY = {
             'email address — if you provide one;',
             'the programme or topic you chose, and when you sign up for a specific camp — its name and price;',
             'your comment — if you write one;',
-            'the language of the site the request was sent from.',
+            'the language of the site the request was sent from;',
+            'how you reached the website: advertising link tags (utm), the referring page, the first page of the visit and the page with the form.',
           ],
           '2.2. To protect the forms from spam, the server takes the sender’s IP address into account and limits the number of requests from one address. The IP address is not stored in the request database.',
           '2.3. We do not ask for passport details, payment details or documents on the website. If they are needed to arrange the trip — for example, for a visa or a booking — we will ask for them separately.',
@@ -256,7 +259,7 @@ export const PRIVACY = {
       {
         title: '4. Where data is stored and who receives it',
         blocks: [
-          '4.1. Requests are stored in a database on the website’s server and passed to the services our managers work in:',
+          '4.1. Requests are stored in the AZ GROUP system (azgroup.kz, servers in the Republic of Kazakhstan), with copies in the ascora.education website database and in the services our managers work in. The servers of the website database and of these services may be located outside the Republic of Kazakhstan:',
           [
             'Bitrix24 CRM — to handle requests;',
             'Google Sheets (Google LLC) — to keep a record of requests.',

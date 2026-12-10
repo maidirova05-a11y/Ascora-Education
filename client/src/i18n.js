@@ -46,7 +46,8 @@ const i18n = {
     'form.opt.4':'Летний лагерь — Англия','form.opt.5':'Летний лагерь — Малайзия','form.opt.6':'Летний лагерь — SPRACHCAFFE (12 стран)',
     'form.opt.7':'Помочь с выбором лагеря',
     'form.comment.label':'Комментарий (необязательно)','form.comment.ph':'Расскажите о вашей ситуации, возрасте ребёнка или интересующем направлении...',
-    'form.submit':'Отправить заявку →','form.note':'Нажимая кнопку, вы соглашаетесь с <a href="/privacy">политикой конфиденциальности</a>',
+    'form.submit':'Отправить заявку →',
+    'price.from':'от','consent.before':'Я даю ','consent.link':'согласие на сбор и обработку персональных данных','consent.middle':' (участника младше 18 лет — как законный представитель), в том числе на передачу в сервисы учёта заявок за пределами РК, и принимаю ','consent.policy':'политику конфиденциальности','consent.after':'.',
     'footer.desc':'Летние языковые, спортивные и образовательные лагеря за рубежом для детей и подростков из Казахстана.',
     'footer.nav':'Навигация','footer.camps':'Лагеря',
     'footer.camp.1':'Болгария (Варна)','footer.camp.2':'Испания / Франция','footer.camp.3':'Англия (Рочестер)','footer.camp.4':'SPRACHCAFFE (12 стран)','footer.camp.5':'Малайзия (КЛ)','footer.camp.6':'Турция (Анталья)',
@@ -113,12 +114,12 @@ const i18n = {
     
     
     
-    'camps.h2':'Дүниені <em>өзгертетін жаз</em>','camps.desc':'Халықаралық жазғы лагерьлер — бұл жай демалыс емес.','camps.desc2':'Балаға лайық бағдарламаны таңдап, отбасын сүйемелдейміз — ата-аналарға арналған брифингтен бастап баланы әуежайда қарсы алғанға дейін.','camps.cta':'Лагерьге жазылу',
+    'camps.h2':'Дүниені <em>өзгертетін жаз</em>','camps.desc':'Халықаралық жазғы лагерьлер — бұл жай демалыс емес. Бұл тіл, мәдениет, әр елден келген жаңа достар және жаһандық ойлауға алғашқы қадам.','camps.desc2':'Балаға лайық бағдарламаны таңдап, отбасын сүйемелдейміз — ата-аналарға арналған брифингтен бастап баланы әуежайда қарсы алғанға дейін.','camps.cta':'Лагерьге жазылу',
     'cs.1':'лагерь бағдарламасы','cs.2':'бағыт','cs.3':'жас — қатысушы жасы',
     'cw.1.h':'Қауіпсіздік','cw.1.p':'Тұру, күзет және орнындағы медициналық көмек — нақты не қарастырылғаны әр бағдарламаның сипаттамасында көрсетілген.',
-    'cw.2.h':'Ұшу және виза','cw.2.p':'Ұшуды, балаға визаны рәсімдеуге, әуежайда қарсы алу мен шығарып салуға көмектесеміз.',
+    'cw.2.h':'Ұшу және виза','cw.2.p':'Ұшуға, балаға виза рәсімдеуге, әуежайда қарсы алу мен шығарып салуға көмектесеміз.',
     'cw.3.h':'Сертификаттар','cw.3.p':'Бағдарлама ұйымдастырушысынан қатысушы сертификаты — ол қарастырылған лагерьлерде.',
-    'cw.4.h':'Ата-аналар үшін брифинг','cw.4.p':'Жолға шығар алдындағы кездесу, WhatsApp тобы.',
+    'cw.4.h':'Ата-аналар үшін брифинг','cw.4.p':'Жолға шығар алдындағы кездесу, WhatsApp тобы, лагерьден тұрақты фото мен бейне.',
     'camp.price':'Бағасы','camp.price.from':'Бастапқы бағасы','camp.dates':'Жол жөнелту күндері','camp.flexible':'Икемді күндер','camp.route':'Маршрут','camp.arrivals':'2027 жылғы жаз ауысымдары','camp.enroll':'Жазылу →',
     
     'contact.h2':'Бізбен<br><em>байланысыңыз</em>',
@@ -132,7 +133,8 @@ const i18n = {
     'form.opt.4':'Жазғы лагерь — Англия','form.opt.5':'Жазғы лагерь — Малайзия','form.opt.6':'Жазғы лагерь — SPRACHCAFFE (12 ел)',
     'form.opt.7':'Лагерь таңдауға көмектесу',
     'form.comment.label':'Пікір (міндетті емес)','form.comment.ph':'Жағдайыңыз, баланың жасы немесе қызықтыратын бағыт туралы айтыңыз...',
-    'form.submit':'Өтінімді жіберу →','form.note':'Батырманы басу арқылы сіз <a href="/privacy">құпиялылық саясатымен</a> келісесіз',
+    'form.submit':'Өтінімді жіберу →',
+    'price.from':'бастап','consent.before':'Мен ','consent.link':'дербес деректерді жинауға және өңдеуге келісім','consent.middle':' беремін (18 жасқа толмаған қатысушы үшін — заңды өкілі ретінде), оның ішінде өтінімдерді есепке алу сервистеріне ҚР-дан тыс беруге, және ','consent.policy':'құпиялылық саясатын','consent.after':' қабылдаймын.',
     'footer.desc':'Қазақстандағы балалар мен жасөспірімдерге арналған шетелдегі жазғы тілдік, спорттық және білім беру лагерьлері.','footer.nav':'Навигация','footer.camps':'Лагерьлер',
     'footer.camp.1':'Болгария (Варна)','footer.camp.2':'Испания / Франция','footer.camp.3':'Англия (Рочестер)','footer.camp.4':'SPRACHCAFFE (12 ел)','footer.camp.5':'Малайзия (КЛ)','footer.camp.6':'Түркия (Анталья)',
     'footer.address':'Астана, Асқар Тоқпанова көш. 27','footer.hours':'Дс–Жм: 9:00–19:00',
@@ -180,7 +182,7 @@ const i18n = {
     'seo.hub.faq.q7':'Ата-аналар баланың лагерьдегі жағдайын қалай біледі?','seo.hub.faq.a7':'Сапар алдында ата-аналарға брифинг өткіземіз, лагерь кезінде WhatsApp-топ құрып, лагерьден фото мен бейнелерді тұрақты жібереміз.',
     'seo.hub.lead.label':'Бағдарлама таңдау','seo.hub.lead.h2':'Өтінім қалдырыңыз — балаға лагерь таңдап береміз',
     'seo.hub.meta.title':'Балаларға арналған шетелдік жазғы лагерьлер 2027 | ASCORA Education',
-    'seo.hub.meta.desc':'Шетелдік тілдік және спорттық жазғы лагерьлер: Түркия, Болгария, Испания, Англия, Малайзия және басқа елдер. Толық сүйемелдеу, ағылшын тілі, 7-ден 18 жасқа дейін.',
+    'seo.hub.meta.desc':'Шетелдік тілдік және спорттық жазғы лагерьлер: Түркия, Болгария, Испания, Англия, Малайзия және басқа елдер. Толық сүйемелдеу, ағылшын тілі, 6-дан 18 жасқа дейін.',
     'seo.hub.age.suffix':'жас','seo.hub.price.from':'бастап',
     
     
@@ -234,7 +236,8 @@ const i18n = {
     'form.opt.4':'Summer camp — England','form.opt.5':'Summer camp — Malaysia','form.opt.6':'Summer camp — SPRACHCAFFE (12 countries)',
     'form.opt.7':'Help me choose a camp',
     'form.comment.label':'Comment (optional)','form.comment.ph':'Tell us about your situation, child\'s age or direction of interest...',
-    'form.submit':'Send application →','form.note':'By clicking the button you agree to the <a href="/privacy">privacy policy</a>',
+    'form.submit':'Send application →',
+    'price.from':'from','consent.before':'I give my ','consent.link':'consent to the collection and processing of personal data','consent.middle':' (for a participant under 18, as their legal representative), including transfer to request-tracking services outside Kazakhstan, and accept the ','consent.policy':'privacy policy','consent.after':'.',
     'footer.desc':'Summer language, sports and educational camps abroad for children and teenagers from Kazakhstan.','footer.nav':'Navigation','footer.camps':'Camps',
     'footer.camp.1':'Bulgaria (Varna)','footer.camp.2':'Spain / France','footer.camp.3':'England (Rochester)','footer.camp.4':'SPRACHCAFFE (12 countries)','footer.camp.5':'Malaysia (KL)','footer.camp.6':'Turkey (Antalya)',
     'footer.address':'Astana, 27 Asqar Toqpanov St','footer.hours':'Mon–Fri: 9:00–19:00',
@@ -282,7 +285,7 @@ const i18n = {
     'seo.hub.faq.q7':'How do parents know how their child is doing at camp?','seo.hub.faq.a7':'We hold a parents\' briefing before departure, set up a WhatsApp group for the duration of the camp, and regularly send photos and videos from the camp.',
     'seo.hub.lead.label':'Program Selection','seo.hub.lead.h2':'Leave a Request — We\'ll Find the Right Camp for Your Child',
     'seo.hub.meta.title':'2027 Overseas Summer Camps for Children — ASCORA Education',
-    'seo.hub.meta.desc':'Overseas language and sports summer camps: Turkey, Bulgaria, Spain, England, Malaysia and more. Full support, English language, ages 7 to 18.',
+    'seo.hub.meta.desc':'Overseas language and sports summer camps: Turkey, Bulgaria, Spain, England, Malaysia and more. Full support, English language, ages 6 to 18.',
     'seo.hub.age.suffix':'y.o.','seo.hub.price.from':'from',
     
     

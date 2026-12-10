@@ -31,7 +31,7 @@ ASCORA Education (Астана, Казахстан) — летние лагер�
 
 ## Страницы
 
-- [Главная](https://www.ascora.education/) — все направления, фильтр по стране, бюджету и возрасту, форма консультации
+- [Главная](https://www.ascora.education/) — все направления, фильтр по стране и бюджету, форма консультации
 - [Летние лагеря за рубежом](https://www.ascora.education/letnie-lagerya-za-rubezhom) — список программ с ценами, возрастом и длительностью, FAQ
 - [Детский лагерь в Турции (Анталья)](https://www.ascora.education/leto-lager-v-turcii) — программа, цена, рассрочка, FAQ, форма предзаписи
 - [Публичная оферта](https://www.ascora.education/oferta) — ТОО «AZ GROUP LLC», условия оплаты и возврата

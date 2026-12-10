@@ -129,7 +129,7 @@ const camps = [
     ageTag: '14–18',
     durTag: { ru: '14 дней', kz: '14 күн', en: '14 days' },
     includes: {
-      ru: ['14 этапов через 3 страны Балтики', 'Все трансферы между городами включены', 'Программа «Умный путешественник»', 'Проживание в отелях Radisson и аналогах', '3-разовое питание на протяжении всего тура', 'Сертификат Nordic Learning Center'],
+      ru: ['14 этапов через 3 страны Балтийского региона', 'Все трансферы между городами включены', 'Программа «Умный путешественник»', 'Проживание в отелях Radisson и аналогах', '3-разовое питание на протяжении всего тура', 'Сертификат Nordic Learning Center'],
       kz: ['Балтика елдерінің 3 елі арқылы 14 кезең', 'Қалалар арасындағы барлық трансферлер кіреді', '«Ақылды саяхатшы» бағдарламасы', 'Radisson және ұқсас қонақүйлерде тұру', 'Тур бойы 3 мезгіл тамақ', 'Nordic Learning Center сертификаты'],
       en: ['14 stages across 3 Baltic countries', 'All transfers between cities included', '"Smart Traveller" programme', 'Radisson-class hotel accommodation', '3 meals per day throughout the tour', 'Nordic Learning Center certificate'],
     },

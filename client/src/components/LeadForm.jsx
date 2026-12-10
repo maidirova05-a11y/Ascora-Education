@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { useLang } from '../context/LangContext';
 import { attributionFields } from '../utils/attribution';
 import { postInquiry } from '../utils/api';
+import ConsentCheckbox from './ConsentCheckbox';
 
-const EMPTY_FORM = { name: '', phone: '', email: '', message: '', website: '' };
+const EMPTY_FORM = { name: '', phone: '', email: '', message: '', website: '', consent: false };
 
 // `currency` names what `price` is in (the Antalya camp is priced in tenge).
 export default function LeadForm({ topic, price, currency = 'KZT', id }) {
@@ -68,13 +69,13 @@ export default function LeadForm({ topic, price, currency = 'KZT', id }) {
             <label>{t('form.comment.label')}</label>
             <textarea placeholder={t('form.comment.ph')} value={form.message} onChange={change} name="message" />
           </div>
+          <ConsentCheckbox checked={form.consent} onChange={(consent) => setForm({ ...form, consent })} />
           <button type="submit" className="btn-primary" disabled={status === 'loading'}>
             {status === 'loading' ? '...' : t('form.submit')}
           </button>
           {status === 'error' && <div style={{ color: '#f87171', fontSize: 13, marginTop: 10, textAlign: 'center' }}>{t(errKey)}</div>}
         </form>
       )}
-      <div className="form-note" dangerouslySetInnerHTML={{ __html: t('form.note') }} />
     </div>
   );
 }

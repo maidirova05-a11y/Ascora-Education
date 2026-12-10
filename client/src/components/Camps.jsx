@@ -1,3 +1,4 @@
+import { matchesBudget } from '../utils/price';
 import { useMemo } from 'react';
 import { useLang } from '../context/LangContext';
 import CampCard from './CampCard';
@@ -25,10 +26,7 @@ export default function Camps({ filter, onEnroll }) {
   const visible = useMemo(() => {
     return campsData.filter((camp) => {
       if (filter.country !== 'all' && camp.country !== filter.country) return false;
-      if (filter.budget !== 'all' && camp.currency !== 'kzt') {
-        const [min, max] = filter.budget.split('-').map(Number);
-        if (camp.price < min || camp.price > max) return false;
-      }
+      if (!matchesBudget(camp, filter.budget)) return false;
       if (filter.age !== 'all') {
         const [amin, amax] = filter.age.split('-').map(Number);
         if (camp.ageMax < amin || camp.ageMin > amax) return false;

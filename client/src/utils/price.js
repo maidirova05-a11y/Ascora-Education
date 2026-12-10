@@ -19,3 +19,11 @@ export function formatPrice(price, currency) {
 
 /** A camp from data/camps.js: priced in tenge when it says so, otherwise in dollars. */
 export const formatCampPrice = (camp) => formatPrice(camp.price, camp.currency || 'USD');
+
+/** Фильтр по бюджету в долларах. Цена в тенге долларовыми диапазонами не сравнивается — кроме «свыше $4 000», куда такие лагеря не попадают. */
+export function matchesBudget(camp, budget) {
+  if (budget === 'all') return true;
+  if (camp.currency === 'kzt') return budget !== '4000+';
+  const [min, max = Infinity] = budget.replace('+', '').split('-').map(Number);
+  return camp.price >= min && camp.price <= max;
+}

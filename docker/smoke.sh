@@ -49,7 +49,7 @@ expect 404 /no-such-page
 expect 200 /admin
 expect 201 /api/inquiries -X POST -H 'Content-Type: application/json' \
   -H "X-Forwarded-For: 198.51.100.$((RANDOM % 250))" \
-  --data '{"name":"Проверка Докер","phone":"+7 701 555 44 33","lang":"ru","camp_name":"Анталья","camp_price":890000}'
+  --data '{"name":"Проверка Докер","phone":"+7 701 555 44 33","lang":"ru","camp_name":"Анталья","camp_price":890000,"consent":true}'
 
 if [ -n "${SMOKE_ADMIN_PASSWORD:-}" ] || grep -qx "$CI_MARK" docker.env; then
   # Админа создаёт тот же скрипт, что на боевом сервере (повторный вызов безопасен).
