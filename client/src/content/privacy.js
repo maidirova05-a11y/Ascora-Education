@@ -50,7 +50,7 @@ export const PRIVACY = {
       {
         title: '4. Где хранятся данные и кому они передаются',
         blocks: [
-          '4.1. Заявки сохраняются на нашем сервере в Республике Казахстан — в системе AZ GROUP (azgroup.kz). Копии в сторонние сервисы не передаются.',
+          '4.1. Заявки сохраняются на нашем сервере в Республике Казахстан — в системе AZ GROUP (azgroup.kz). Копия заявки передаётся в сервис учёта обращений Битрикс24, серверы которого могут находиться за пределами Республики Казахстан; другим сторонним сервисам заявки не передаются.',
           '4.2. Организатору выбранного лагеря данные передаются только при оформлении участия и только в объёме, необходимом для бронирования.',
           '4.3. Данные могут быть предоставлены государственным органам в случаях, предусмотренных законодательством Республики Казахстан.',
         ],
@@ -150,7 +150,7 @@ export const PRIVACY = {
       {
         title: '4. Деректер қайда сақталады және кімге беріледі',
         blocks: [
-          '4.1. Өтінімдер Қазақстан Республикасындағы біздің серверде — AZ GROUP жүйесінде (azgroup.kz) сақталады. Көшірмелер бөгде сервистерге берілмейді.',
+          '4.1. Өтінімдер Қазақстан Республикасындағы біздің серверде — AZ GROUP жүйесінде (azgroup.kz) сақталады. Өтінімнің көшірмесі Битрикс24 өтініштерді есепке алу сервисіне беріледі, оның серверлері Қазақстан Республикасынан тыс жерде орналасуы мүмкін; басқа бөгде сервистерге өтінімдер берілмейді.',
           '4.2. Таңдалған лагерь ұйымдастырушысына деректер тек қатысуды рәсімдеу кезінде және тек брондауға қажетті көлемде беріледі.',
           '4.3. Деректер Қазақстан Республикасының заңнамасында көзделген жағдайларда мемлекеттік органдарға берілуі мүмкін.',
         ],
@@ -250,7 +250,7 @@ export const PRIVACY = {
       {
         title: '4. Where data is stored and who receives it',
         blocks: [
-          '4.1. Requests are stored on our server in the Republic of Kazakhstan, in the AZ GROUP system (azgroup.kz). No copies are passed to third-party services.',
+          '4.1. Requests are stored on our server in the Republic of Kazakhstan, in the AZ GROUP system (azgroup.kz). A copy of the request is passed to the Bitrix24 request-tracking service, whose servers may be located outside the Republic of Kazakhstan; requests are not passed to any other third-party service.',
           '4.2. The organiser of the chosen camp receives data only when participation is being arranged, and only to the extent needed for the booking.',
           '4.3. Data may be provided to public authorities in cases established by the legislation of the Republic of Kazakhstan.',
         ],
