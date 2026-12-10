@@ -1,8 +1,7 @@
 /**
  * Политика конфиденциальности ASCORA Education (оператор — ТОО «AZ GROUP LLC»).
- * Описывает то, что сайт делает на самом деле: поля форм и /api/inquiries,
- * база заявок, Битрикс24 (server/bitrix.js), Google Таблицы (server/sheets.js),
- * Яндекс.Метрика и Google Analytics (index.html). Поменялось что-то из этого —
+ * Описывает то, что сайт делает на самом деле: поля форм, отправка заявки в AZ Group
+ * (utils/api.js), Яндекс.Метрика и Google Analytics (index.html). Поменялось что-то из этого —
  * поправьте текст здесь же. Форма та же, что у content/oferta.js.
  */
 export const PRIVACY = {
@@ -31,7 +30,7 @@ export const PRIVACY = {
             'язык сайта, на котором отправлена заявка;',
             'откуда вы пришли на сайт: метки рекламной ссылки (utm), адрес страницы перехода, первая страница визита и страница с формой.',
           ],
-          '2.2. Чтобы защитить формы от спама, сервер учитывает IP-адрес отправителя и ограничивает число заявок с одного адреса. В базе заявок IP-адрес не сохраняется.',
+          '2.2. Чтобы защитить формы от спама, сервер учитывает IP-адрес отправителя и ограничивает число заявок с одного адреса. В базе заявок хранится не сам адрес, а только его необратимый хеш.',
           '2.3. На сайте мы не запрашиваем паспортные данные, платёжные реквизиты и документы. Если они понадобятся для оформления поездки — например, для визы или бронирования, — мы запросим их отдельно.',
         ],
       },
@@ -51,11 +50,7 @@ export const PRIVACY = {
       {
         title: '4. Где хранятся данные и кому они передаются',
         blocks: [
-          '4.1. Заявки сохраняются в системе AZ GROUP (azgroup.kz, серверы в Республике Казахстан), а их копии — в базе сайта ascora.education и в сервисах, с которыми работают наши менеджеры. Серверы базы сайта и этих сервисов могут находиться за пределами Республики Казахстан:',
-          [
-            'CRM-система Битрикс24 — для обработки заявок;',
-            'Google Таблицы (Google LLC) — для учёта обращений.',
-          ],
+          '4.1. Заявки сохраняются на нашем сервере в Республике Казахстан — в системе AZ GROUP (azgroup.kz). Копии в сторонние сервисы не передаются.',
           '4.2. Организатору выбранного лагеря данные передаются только при оформлении участия и только в объёме, необходимом для бронирования.',
           '4.3. Данные могут быть предоставлены государственным органам в случаях, предусмотренных законодательством Республики Казахстан.',
         ],
@@ -135,7 +130,7 @@ export const PRIVACY = {
             'өтінім жіберілген сайт тілі;',
             'сайтқа қайдан келгеніңіз: жарнамалық сілтеме белгілері (utm), өту бетінің мекенжайы, кірудің алғашқы беті және форма орналасқан бет.',
           ],
-          '2.2. Формаларды спамнан қорғау үшін сервер жіберушінің IP мекенжайын ескеріп, бір мекенжайдан келетін өтінімдер санын шектейді. Өтінімдер базасында IP мекенжай сақталмайды.',
+          '2.2. Формаларды спамнан қорғау үшін сервер жіберушінің IP мекенжайын ескеріп, бір мекенжайдан келетін өтінімдер санын шектейді. Өтінімдер базасында мекенжайдың өзі емес, оның тек қайтымсыз хеші сақталады.',
           '2.3. Сайтта төлқұжат деректерін, төлем деректемелерін және құжаттарды сұрамаймыз. Егер олар сапарды рәсімдеуге — мысалы, визаға немесе брондауға — қажет болса, оларды бөлек сұраймыз.',
         ],
       },
@@ -155,11 +150,7 @@ export const PRIVACY = {
       {
         title: '4. Деректер қайда сақталады және кімге беріледі',
         blocks: [
-          '4.1. Өтінімдер AZ GROUP жүйесінде (azgroup.kz, серверлері Қазақстан Республикасында) сақталады, ал көшірмелері — ascora.education сайтының дерекқорында және менеджерлеріміз жұмыс істейтін сервистерде. Сайт дерекқорының және бұл сервистердің серверлері Қазақстан Республикасынан тыс жерде орналасуы мүмкін:',
-          [
-            'Битрикс24 CRM жүйесі — өтінімдерді өңдеу үшін;',
-            'Google Кестелері (Google LLC) — өтініштерді есепке алу үшін.',
-          ],
+          '4.1. Өтінімдер Қазақстан Республикасындағы біздің серверде — AZ GROUP жүйесінде (azgroup.kz) сақталады. Көшірмелер бөгде сервистерге берілмейді.',
           '4.2. Таңдалған лагерь ұйымдастырушысына деректер тек қатысуды рәсімдеу кезінде және тек брондауға қажетті көлемде беріледі.',
           '4.3. Деректер Қазақстан Республикасының заңнамасында көзделген жағдайларда мемлекеттік органдарға берілуі мүмкін.',
         ],
@@ -239,7 +230,7 @@ export const PRIVACY = {
             'the language of the site the request was sent from;',
             'how you reached the website: advertising link tags (utm), the referring page, the first page of the visit and the page with the form.',
           ],
-          '2.2. To protect the forms from spam, the server takes the sender’s IP address into account and limits the number of requests from one address. The IP address is not stored in the request database.',
+          '2.2. To protect the forms from spam, the server takes the sender’s IP address into account and limits the number of requests from one address. The request database keeps only an irreversible hash of the address, not the address itself.',
           '2.3. We do not ask for passport details, payment details or documents on the website. If they are needed to arrange the trip — for example, for a visa or a booking — we will ask for them separately.',
         ],
       },
@@ -259,11 +250,7 @@ export const PRIVACY = {
       {
         title: '4. Where data is stored and who receives it',
         blocks: [
-          '4.1. Requests are stored in the AZ GROUP system (azgroup.kz, servers in the Republic of Kazakhstan), with copies in the ascora.education website database and in the services our managers work in. The servers of the website database and of these services may be located outside the Republic of Kazakhstan:',
-          [
-            'Bitrix24 CRM — to handle requests;',
-            'Google Sheets (Google LLC) — to keep a record of requests.',
-          ],
+          '4.1. Requests are stored on our server in the Republic of Kazakhstan, in the AZ GROUP system (azgroup.kz). No copies are passed to third-party services.',
           '4.2. The organiser of the chosen camp receives data only when participation is being arranged, and only to the extent needed for the booking.',
           '4.3. Data may be provided to public authorities in cases established by the legislation of the Republic of Kazakhstan.',
         ],
