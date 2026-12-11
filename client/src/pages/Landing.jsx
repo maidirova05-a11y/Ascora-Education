@@ -5,6 +5,7 @@ import FilterBar from '../components/FilterBar';
 import Ticker from '../components/Ticker';
 import About from '../components/About';
 import Camps from '../components/Camps';
+import Calendar from '../components/Calendar';
 import Contacts from '../components/Contacts';
 import Footer from '../components/Footer';
 import EnrollModal from '../components/EnrollModal';
@@ -44,6 +45,7 @@ export default function Landing() {
         <FilterBar onFilter={setFilter} />
         <About />
         <Camps filter={filter} onEnroll={setEnrollCamp} />
+        <Calendar />
         <Contacts />
       </main>
       <Footer />
