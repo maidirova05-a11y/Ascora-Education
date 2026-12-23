@@ -3,8 +3,10 @@
 .ny-garland i{position:absolute;inset:0;background-repeat:repeat-x}
 .ny-garland i:nth-child(3){opacity:.15}
 .ny-scene{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none}
-.ny-scene canvas{position:absolute;inset:0;width:100%;height:100%}
-.ny-route{position:absolute;left:0;top:66px;width:100%;height:auto;overflow:visible}
+.ny-snow{position:absolute;inset:0;width:100%;height:100%}
+.ny-route{position:absolute;left:0;top:66px;width:100%}
+.ny-route svg{display:block;width:100%;height:auto;overflow:visible}
+.ny-route .ny-plane{position:absolute;left:-110px;top:-30px;width:150px;height:60px;transform-origin:110px 30px;will-change:transform}
 .ny-route.narrow{display:none}
 .ny-firs{position:absolute;bottom:14px;height:min(36%,290px);width:auto}
 .ny-firs.l{left:0}
@@ -20,12 +22,7 @@
   .ny-drift{height:18px}
   .ny-greeting{margin-bottom:-14px;font-size:16px}
 }
-@media(prefers-reduced-motion:no-preference){
-  .ny-garland i:nth-child(2){animation:nyBlink 3.6s ease-in-out infinite}
-  .ny-garland i:nth-child(3){opacity:1;animation:nyBlink 3.6s ease-in-out -1.8s infinite}
-  .ny-light{animation:nyBlink 3s ease-in-out infinite}
-  .ny-light:nth-of-type(3n){animation-delay:-1s}
-  .ny-light:nth-of-type(3n+1){animation-delay:-2s}
-  @keyframes nyBlink{50%{opacity:.15}}
-}
+/* Переключает startLights() раз в 1,8 с */
+.ny-b .ny-garland i:nth-child(3){opacity:1}
+.ny-b .ny-garland i:nth-child(2),.ny-b .ny-light:nth-of-type(3n),html:not(.ny-b) .ny-light:nth-of-type(3n+1){opacity:.15}
 @media print{.ny-garland,.ny-scene,.ny-greeting{display:none!important}}

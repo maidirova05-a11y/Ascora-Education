@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLang } from '../context/LangContext';
-import { garland, newYear, readSnow, saveSnow, startSnow } from '../utils/newyear';
+import { garland, newYear, readSnow, saveSnow, startLights, startSnow, ticks } from '../utils/newyear';
 import './newyear.css';
 
 /** Год поздравления или null вне сезона. Внутренние страницы запечены при сборке,
@@ -15,7 +15,9 @@ const LIGHTS = garland('#5b6b82', ['#ddbc6e', '#fff4d6', '#d8434f']);
 
 /** Гирлянда по верхнему краю шапки — на всех страницах. */
 export function Garland() {
-  if (!useNewYear()) return null;
+  const year = useNewYear();
+  useEffect(() => (year ? startLights() : undefined), [year]);
+  if (!year) return null;
   return (
     <div className="ny-garland" aria-hidden="true">
       {LIGHTS.map((backgroundImage, i) => <i key={i} style={{ backgroundImage }} />)}
@@ -54,21 +56,56 @@ function Plane() {
   );
 }
 
-/** Маршрут от дома к звезде: пунктир, по которому летит самолёт. */
-function Route({ cls, box, d, from, to, rest, scale, still }) {
+/** Маршрут от дома к звезде: пунктир, по которому летит самолёт. Самолёт — отдельный слой, который двигает
+ * видеокарта (transform по точкам пути): SMIL-анимация перерисовывала бы весь первый экран на каждом кадре. */
+function Route({ cls, box: [bw, bh], d, from, to, rest, scale }) {
+  const svg = useRef(null);
+  const path = useRef(null);
+  const plane = useRef(null);
+  useEffect(() => {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let fly = null;
+    const place = () => {
+      const k = svg.current.clientWidth / bw;
+      const at = fly?.currentTime ?? 0;
+      fly?.cancel();
+      fly = null;
+      if (!k) return; // этот маршрут скрыт на такой ширине экрана
+      const pose = (x, y, a) => `translate(${x * k}px, ${y * k}px) rotate(${a}deg) scale(${scale * k})`;
+      plane.current.style.transform = pose(rest[0], rest[1], 0);
+      if (still) return;
+      const N = 60;
+      const len = path.current.getTotalLength();
+      const frames = Array.from({ length: N + 1 }, (_, i) => {
+        const t = i / N;
+        const s = len * t * t * (3 - 2 * t);
+        const p = path.current.getPointAtLength(s);
+        const [q, r] = [path.current.getPointAtLength(Math.max(0, s - 1)), path.current.getPointAtLength(Math.min(len, s + 1))];
+        return { transform: pose(p.x, p.y, (Math.atan2(r.y - q.y, r.x - q.x) * 180) / Math.PI), opacity: Math.min(1, t * 20, (1 - t) * 16) };
+      });
+      fly = plane.current.animate(frames, ticks(26000));
+      fly.currentTime = at;
+    };
+    const ro = new ResizeObserver(place);
+    ro.observe(svg.current);
+    return () => { ro.disconnect(); fly?.cancel(); };
+  }, [bw, d, rest, scale]);
   return (
-    <svg className={`ny-route ${cls}`} viewBox={box}>
-      <path d={d} fill="none" stroke="#ddbc6e" strokeOpacity=".6" strokeWidth="1.5" strokeDasharray="2 9" strokeLinecap="round" />
-      <circle cx={from[0]} cy={from[1]} r="4" fill="#ddbc6e" /><circle cx={from[0]} cy={from[1]} r="9" fill="none" stroke="#ddbc6e" strokeOpacity=".5" />
-      <path transform={`translate(${to}) scale(${scale * 0.8})`} fill="#ddbc6e" d="M0-17 4.6-5.6 16.8-5 7.4 2.8 10.4 14.6 0 8-10.4 14.6-7.4 2.8-16.8-5-4.6-5.600Z" />
-      <g transform={still ? `translate(${rest})` : undefined}>
-        <g transform={`scale(${scale})`}><Plane /></g>
-        {!still && <animateMotion path={d} dur="26s" repeatCount="indefinite" rotate="auto" calcMode="spline" keyTimes="0;1" keyPoints="0;1" keySplines=".35 0 .65 1" />}
-        {!still && <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.05;.94;1" dur="26s" repeatCount="indefinite" />}
-      </g>
-    </svg>
+    <div className={`ny-route ${cls}`}>
+      <svg ref={svg} viewBox={`0 0 ${bw} ${bh}`}>
+        <path ref={path} d={d} fill="none" stroke="#ddbc6e" strokeOpacity=".6" strokeWidth="1.5" strokeDasharray="2 9" strokeLinecap="round" />
+        <circle cx={from[0]} cy={from[1]} r="4" fill="#ddbc6e" /><circle cx={from[0]} cy={from[1]} r="9" fill="none" stroke="#ddbc6e" strokeOpacity=".5" />
+        <path transform={`translate(${to}) scale(${scale * 0.8})`} fill="#ddbc6e" d="M0-17 4.6-5.6 16.8-5 7.4 2.8 10.4 14.6 0 8-10.4 14.6-7.4 2.8-16.8-5-4.6-5.6Z" />
+      </svg>
+      <svg ref={plane} className="ny-plane" viewBox="-110 -30 150 60" width="150" height="60"><Plane /></svg>
+    </div>
   );
 }
+
+const ROUTES = [
+  { cls: 'wide', box: [1366, 420], scale: 1.25, from: [44, 404], to: [1300, 190], rest: [1010, 48], d: 'M44 404C90 130 420 26 760 34S1200 70 1300 190' },
+  { cls: 'narrow', box: [390, 150], scale: 0.75, from: [18, 138], to: [366, 72], rest: [250, 38], d: 'M18 138C50 50 170 24 250 38S340 52 366 72' },
+];
 
 const TIERS = [[42, 92, 34], [20, 64, 26], [0, 40, 18]];
 const BULBS = [[4, 22], [-6, 34], [9, 38], [1, 50], [15, 60], [-12, 61], [5, 72], [20, 86], [-4, 85], [-22, 87]];
@@ -94,21 +131,17 @@ function Fir({ x, h, lit = false }) {
 /** Зимняя сцена первого экрана: маршрут с самолётом, ели по краям, снегопад и сугроб. */
 export function WinterScene({ snow }) {
   const year = useNewYear();
-  const canvas = useRef(null);
+  const sky = useRef(null);
   const active = Boolean(year) && snow;
-  useEffect(() => (active && canvas.current ? startSnow(canvas.current, SNOW) : undefined), [active]);
+  useEffect(() => (active && sky.current ? startSnow(sky.current, SNOW) : undefined), [active]);
   if (!year) return null;
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   return (
     <div className="ny-scene" aria-hidden="true">
-      <Route cls="wide" box="0 0 1366 420" still={still} scale={1.25} from={[44, 404]} to={[1300, 190]} rest={[1010, 48]}
-        d="M44 404C90 130 420 26 760 34S1200 70 1300 190" />
-      <Route cls="narrow" box="0 0 390 150" still={still} scale={0.75} from={[18, 138]} to={[366, 72]} rest={[250, 38]}
-        d="M18 138C50 50 170 24 250 38S340 52 366 72" />
+      {ROUTES.map((r) => <Route key={r.cls} {...r} />)}
       <svg className="ny-firs l" viewBox="0 0 300 300"><Fir x={196} h={96} /><Fir x={36} h={170} /><Fir x={112} h={232} lit /><Fir x={164} h={120} /></svg>
       <svg className="ny-firs r" viewBox="0 0 300 300"><Fir x={92} h={92} /><Fir x={262} h={236} /><Fir x={196} h={176} lit /><Fir x={136} h={112} /></svg>
       <svg className="ny-drift" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 34Q180 6 420 32T820 28Q1020 2 1200 20V60H0Z" /></svg>
-      {active && <canvas ref={canvas} />}
+      {active && <div className="ny-snow" ref={sky} />}
     </div>
   );
 }
