@@ -5,6 +5,7 @@ import { Autoplay } from 'swiper/modules';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { campsData } from '../data/camps';
+import { Greeting, WinterScene, useSnow } from './NewYear';
 
 gsap.registerPlugin(useGSAP);
 
@@ -38,6 +39,7 @@ const STATS = [
 export default function Hero() {
   const { t } = useLang();
   const [activeIdx, setActiveIdx] = useState(0);
+  const [snow, setSnow] = useSnow();
   const phaseRef = useRef('intro');
 
   const heroRef     = useRef(null);
@@ -231,8 +233,11 @@ export default function Hero() {
         </Swiper>
       </div>
 
+      <WinterScene snow={snow} />
+
       {/* ── Intro layer: h1 + watch button ── */}
       <div className="hero-intro-layer" ref={introRef}>
+        <Greeting snow={snow} onSnow={setSnow} />
         <a
           href="#camp-11"
           ref={hotRef}

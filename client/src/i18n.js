@@ -1,5 +1,6 @@
 const i18n = {
   ru: {
+    'ny.greeting': 'С Новым {year} годом!', 'ny.snowOn': 'Включить снег', 'ny.snowOff': 'Выключить снег',
     'nav.about':'О нас','nav.camps':'Зарубежный лагерь','nav.contacts':'Контакты','nav.cta':'Консультация','nav.mob.cta':'Получить консультацию →',
     'hero.h1':'Откройте мир<br><em>через образование</em>',
     'card.camps.title':'Зарубежные лагеря','card.camps.sub':'Европа · Азия','card.camps.desc':'Языковые, спортивные и образовательные лагеря за рубежом. Английский язык, новые друзья из разных стран и незабываемые впечатления.',
@@ -88,6 +89,7 @@ const i18n = {
     'nf.title':'Страница не найдена','nf.desc':'Такой страницы на сайте нет — возможно, адрес изменился. Вернитесь на главную: там все летние лагеря за рубежом.','nf.cta':'На главную','nf.meta.title':'Страница не найдена | ASCORA Education',
   },
   kz: {
+    'ny.greeting': 'Жаңа {year} жыл құтты болсын!', 'ny.snowOn': 'Қарды қосу', 'ny.snowOff': 'Қарды өшіру',
     'nav.about':'Біз туралы','nav.camps':'Шетелдік лагерь','nav.contacts':'Байланыс','nav.cta':'Кеңес','nav.mob.cta':'Кеңес алу →',
     'hero.h1':'Білім арқылы<br><em>әлемді ашыңыз</em>',
     'card.camps.title':'Шетелдік лагерьлер','card.camps.sub':'Еуропа · Азия','card.camps.desc':'Шетелдегі тілдік, спорттық және білім беру лагерьлері. Ағылшын тілі, әр елден келген жаңа достар және ұмытылмас әсерлер.',
@@ -191,6 +193,7 @@ const i18n = {
     'nf.title':'Бет табылмады','nf.desc':'Сайтта мұндай бет жоқ — мекенжай өзгерген болуы мүмкін. Басты бетке оралыңыз: онда шетелдегі барлық жазғы лагерьлер бар.','nf.cta':'Басты бетке','nf.meta.title':'Бет табылмады | ASCORA Education',
   },
   en: {
+    'ny.greeting': 'Happy New Year {year}!', 'ny.snowOn': 'Turn the snow on', 'ny.snowOff': 'Turn the snow off',
     'nav.about':'About','nav.camps':'Camps','nav.contacts':'Contact','nav.cta':'Consult','nav.mob.cta':'Get a consultation →',
     'hero.h1':'Open the World<br><em>Through Education</em>',
     'card.camps.title':'Overseas Camps','card.camps.sub':'Europe · Asia','card.camps.desc':'Language, sports and educational camps abroad. English, new friends from different countries and unforgettable experiences.',

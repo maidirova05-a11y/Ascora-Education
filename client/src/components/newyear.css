@@ -1,0 +1,31 @@
+/* Новогоднее оформление (NewYear.jsx): классы ny-* есть на странице только в сезон. */
+.ny-garland{position:absolute;z-index:-1;inset:0 0 auto;height:22px;overflow:hidden;pointer-events:none}
+.ny-garland i{position:absolute;inset:0;background-repeat:repeat-x}
+.ny-garland i:nth-child(3){opacity:.15}
+.ny-scene{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none}
+.ny-scene canvas{position:absolute;inset:0;width:100%;height:100%}
+.ny-route{position:absolute;left:0;top:66px;width:100%;height:auto;overflow:visible}
+.ny-route.narrow{display:none}
+.ny-firs{position:absolute;bottom:14px;height:min(36%,290px);width:auto}
+.ny-firs.l{left:0}
+.ny-firs.r{right:0}
+.ny-drift{position:absolute;left:0;bottom:0;width:100%;height:30px;fill:#eaf0f8}
+.ny-greeting{pointer-events:auto;display:flex;align-items:center;gap:4px;margin:0 0 -20px;font-size:18px;font-weight:600;color:#fff;text-shadow:0 1px 3px rgba(8,18,36,.8),0 0 16px rgba(8,18,36,.8)}
+.ny-greeting button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
+.ny-greeting button[data-on='false']{opacity:.55}
+@media(max-width:1180px){.ny-firs{height:190px}.ny-firs.l{display:none}}
+@media(max-width:768px){
+  .ny-route.wide{display:none}.ny-route.narrow{display:block}
+  .ny-firs{height:150px;right:-20px}
+  .ny-drift{height:18px}
+  .ny-greeting{margin-bottom:-14px;font-size:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .ny-garland i:nth-child(2){animation:nyBlink 3.6s ease-in-out infinite}
+  .ny-garland i:nth-child(3){opacity:1;animation:nyBlink 3.6s ease-in-out -1.8s infinite}
+  .ny-light{animation:nyBlink 3s ease-in-out infinite}
+  .ny-light:nth-of-type(3n){animation-delay:-1s}
+  .ny-light:nth-of-type(3n+1){animation-delay:-2s}
+  @keyframes nyBlink{50%{opacity:.15}}
+}
+@media print{.ny-garland,.ny-scene,.ny-greeting{display:none!important}}

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useLang } from '../context/LangContext';
+import { Garland } from './NewYear';
 
 export default function Navbar() {
   const { lang, setLang, t } = useLang();
@@ -23,6 +24,7 @@ export default function Navbar() {
   return (
     <>
       <nav className={scrolled ? 'scrolled' : ''}>
+        <Garland />
         <a href="/#hero" className="nav-logo">
           <img src="/logo-small.png" alt="ASCORA Education" className="nav-logo-img" width="168" height="70" />
         </a>
